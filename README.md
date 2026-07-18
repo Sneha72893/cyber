@@ -108,3 +108,24 @@ cd rust-core && cargo run
 | 🐍 Python | AI/ML anomaly detection layer | Supporting |
 | ⚙️ C++ | Crypto primitives foundation | Supporting |
 | 🌐 HTML/CSS/JS | Frontend visualization | UI layer |
+
+---
+
+## 👥 Contributors
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/Sneha72893">
+        <img src="https://github.com/Sneha72893.png" width="100px;" alt="Sneha72893"/><br />
+        <sub><b>Sneha72893</b></sub>
+      </a><br />
+      🛡️ Creator &amp; Maintainer<br/>
+      🦀 Rust Core · ☁️ Go Server · 🌐 Frontend
+    </td>
+  </tr>
+</table>
+
+---
+
+> Made with ❤️ by [Sneha72893](https://github.com/Sneha72893) — *"Building fortresses, one goroutine at a time."*
