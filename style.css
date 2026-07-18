@@ -1,0 +1,622 @@
+/* ============================================
+   DIGITAL FORTRESS — Global Styles
+   Cyberpunk Dark Theme
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap');
+
+:root {
+  --rust:     #e8650a;
+  --rust-dim: #a0440a;
+  --python:   #3fb950;
+  --go:       #00d2ff;
+  --cpp:      #6e7ef0;
+  --ai:       #e040fb;
+  --bg:       #04060d;
+  --bg2:      #080d1a;
+  --bg3:      #0d1526;
+  --text:     #c9d6e3;
+  --text-dim: #5a6a80;
+  --accent:   #e8650a;
+  --glow-rust: 0 0 18px #e8650a99, 0 0 40px #e8650a44;
+  --glow-py:   0 0 18px #3fb95099, 0 0 40px #3fb95044;
+  --glow-go:   0 0 18px #00d2ff99, 0 0 40px #00d2ff44;
+  --glow-cpp:  0 0 18px #6e7ef099, 0 0 40px #6e7ef044;
+  --glow-ai:   0 0 18px #e040fb99, 0 0 40px #e040fb44;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── Binary Rain Canvas ── */
+#binaryRain {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+/* ── Grid Overlay ── */
+.grid-overlay {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,210,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,210,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Scanlines ── */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.08) 2px,
+    rgba(0,0,0,0.08) 4px
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ── All content above overlays ── */
+header, section, footer { position: relative; z-index: 10; }
+
+/* ============================================
+   HEADER
+   ============================================ */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  border-bottom: 1px solid rgba(232,101,10,0.3);
+  background: rgba(4,6,13,0.85);
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: 1.3rem;
+  letter-spacing: 0.15em;
+  color: #fff;
+}
+.logo-icon { font-size: 1.6rem; }
+.logo .accent { color: var(--rust); text-shadow: var(--glow-rust); }
+
+.status-bar {
+  display: flex;
+  gap: 2rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+.status-item b { color: var(--go); }
+.status-item.online b { color: var(--rust); }
+.pulse-green b { color: var(--python); animation: pulse-text 1.5s infinite; }
+
+@keyframes pulse-text {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 4rem;
+  padding: 5rem 4rem 4rem;
+  min-height: 90vh;
+}
+
+.hero-sub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  color: var(--rust);
+  text-shadow: var(--glow-rust);
+  margin-bottom: 1rem;
+  animation: slide-in-left 0.8s ease;
+}
+
+.hero-title {
+  font-family: 'Orbitron', monospace;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  animation: slide-in-left 0.9s ease;
+}
+
+.rust-glow {
+  color: var(--rust);
+  text-shadow: var(--glow-rust);
+  animation: rust-pulse 2s infinite;
+}
+
+@keyframes rust-pulse {
+  0%,100% { text-shadow: 0 0 20px #e8650a99, 0 0 50px #e8650a44; }
+  50%      { text-shadow: 0 0 40px #e8650aff, 0 0 80px #e8650a88; }
+}
+
+.hero-desc {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-dim);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  animation: slide-in-left 1s ease;
+}
+
+.lang { font-weight: 600; }
+.rust-c   { color: var(--rust); }
+.python-c { color: var(--python); }
+.go-c     { color: var(--go); }
+.cpp-c    { color: var(--cpp); }
+
+.cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn-primary {
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--rust), #c04a00);
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: var(--glow-rust);
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 0 30px #e8650aee, 0 0 60px #e8650a66;
+}
+
+.btn-secondary {
+  padding: 0.85rem 2rem;
+  background: transparent;
+  border: 1px solid var(--go);
+  border-radius: 6px;
+  color: var(--go);
+  font-family: 'Orbitron', monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  background: rgba(0,210,255,0.1);
+  box-shadow: var(--glow-go);
+  transform: translateY(-2px);
+}
+
+/* ── Fortress Canvas Container ── */
+.fortress-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 540px;
+}
+
+#fortressCanvas {
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  border: 2px solid rgba(232,101,10,0.25);
+  box-shadow: 0 0 60px #e8650a33, 0 0 120px #e8650a11;
+}
+
+.fortress-label-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.f-label {
+  position: absolute;
+  top: 50%; left: 50%;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  transform:
+    rotate(var(--deg))
+    translateY(-230px)
+    rotate(calc(-1 * var(--deg)))
+    translate(-50%, -50%);
+  animation: orbit-label 18s linear infinite;
+}
+.rust-l   { color: var(--rust);   background: rgba(232,101,10,0.1); }
+.python-l { color: var(--python); background: rgba(63,185,80,0.1); }
+.go-l     { color: var(--go);     background: rgba(0,210,255,0.1); }
+.cpp-l    { color: var(--cpp);    background: rgba(110,126,240,0.1); }
+.ai-l     { color: var(--ai);     background: rgba(224,64,251,0.1); }
+
+/* ============================================
+   SECTION SHARED
+   ============================================ */
+section { padding: 5rem 4rem; }
+
+.section-title {
+  font-family: 'Orbitron', monospace;
+  font-weight: 800;
+  font-size: 1.8rem;
+  letter-spacing: 0.2em;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+.section-title .accent { color: var(--rust); text-shadow: var(--glow-rust); }
+
+/* ============================================
+   TECH CARDS
+   ============================================ */
+.tech-section { background: var(--bg2); }
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.tech-card {
+  position: relative;
+  background: var(--bg3);
+  border-radius: 12px;
+  padding: 2rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+  cursor: default;
+}
+.tech-card:hover { transform: translateY(-6px); }
+
+.card-glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.tech-card:hover .card-glow { opacity: 1; }
+
+.rust-card   { border-color: rgba(232,101,10,0.3); }
+.rust-card:hover   { box-shadow: var(--glow-rust); }
+.rust-card   .card-glow { box-shadow: inset 0 0 30px rgba(232,101,10,0.12); }
+
+.python-card { border-color: rgba(63,185,80,0.3); }
+.python-card:hover { box-shadow: var(--glow-py); }
+.python-card .card-glow { box-shadow: inset 0 0 30px rgba(63,185,80,0.12); }
+
+.go-card     { border-color: rgba(0,210,255,0.3); }
+.go-card:hover     { box-shadow: var(--glow-go); }
+.go-card     .card-glow { box-shadow: inset 0 0 30px rgba(0,210,255,0.12); }
+
+.cpp-card    { border-color: rgba(110,126,240,0.3); }
+.cpp-card:hover    { box-shadow: var(--glow-cpp); }
+.cpp-card    .card-glow { box-shadow: inset 0 0 30px rgba(110,126,240,0.12); }
+
+.card-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+.tech-card h3 {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+.card-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8rem;
+}
+.rust-card   .card-tag { color: var(--rust); }
+.python-card .card-tag { color: var(--python); }
+.go-card     .card-tag { color: var(--go); }
+.cpp-card    .card-tag { color: var(--cpp); }
+
+.card-desc {
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin-bottom: 1.2rem;
+}
+
+.code-snippet {
+  background: rgba(0,0,0,0.4);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  line-height: 1.7;
+  border-left: 3px solid;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+}
+.rust-card   .code-snippet { border-color: var(--rust); }
+.python-card .code-snippet { border-color: var(--python); }
+.go-card     .code-snippet { border-color: var(--go); }
+.cpp-card    .code-snippet { border-color: var(--cpp); }
+
+.cm { color: #5a7a5a; }
+.ck { color: #c792ea; }
+.cf { color: #82aaff; }
+.ct { color: #ffcb6b; }
+.cs { color: #c3e88d; }
+
+.card-stats {
+  display: flex;
+  gap: 1rem;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sn {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.rust-card   .sn { color: var(--rust); }
+.python-card .sn { color: var(--python); }
+.go-card     .sn { color: var(--go); }
+.cpp-card    .sn { color: var(--cpp); }
+small { font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.05em; }
+
+/* ============================================
+   GUARDIAN ARENA
+   ============================================ */
+.guardian-section { background: var(--bg); }
+
+.guardian-arena {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto 2.5rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(224,64,251,0.25);
+  box-shadow: 0 0 60px rgba(224,64,251,0.12);
+}
+
+#guardianCanvas {
+  width: 100%;
+  height: 380px;
+  display: block;
+}
+
+.arena-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1rem 2rem;
+  background: linear-gradient(transparent, rgba(4,6,13,0.9));
+}
+
+.guardian-stats {
+  display: flex;
+  gap: 3rem;
+  justify-content: center;
+}
+.gs-item { display: flex; flex-direction: column; align-items: center; }
+.gs-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ai);
+  text-shadow: var(--glow-ai);
+}
+.gs-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+}
+
+/* ── Threat Log ── */
+.threat-log {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--bg3);
+  border: 1px solid rgba(224,64,251,0.2);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.log-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--ai);
+  margin-bottom: 0.7rem;
+}
+.log-entries {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.3rem;
+}
+.log-entry {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.02);
+  animation: log-appear 0.3s ease;
+}
+.log-entry.blocked { color: var(--python); }
+.log-entry.detected { color: var(--rust); }
+
+@keyframes log-appear {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scrollbar */
+.threat-log::-webkit-scrollbar { width: 4px; }
+.threat-log::-webkit-scrollbar-track { background: transparent; }
+.threat-log::-webkit-scrollbar-thumb { background: rgba(224,64,251,0.4); border-radius: 2px; }
+
+/* ============================================
+   INTEGRITY BARS
+   ============================================ */
+.integrity-section { background: var(--bg2); }
+
+.integrity-grid {
+  max-width: 800px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.integrity-bar label {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.bar-track {
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  padding-right: 0.6rem;
+  justify-content: flex-end;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  transition: width 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  overflow: hidden;
+}
+.bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shimmer 2.5s infinite;
+}
+@keyframes shimmer {
+  0%   { left: -100%; }
+  100% { left: 200%; }
+}
+
+.rust-bar   { background: linear-gradient(90deg, #8b3900, var(--rust)); }
+.python-bar { background: linear-gradient(90deg, #1a5a28, var(--python)); }
+.go-bar     { background: linear-gradient(90deg, #006080, var(--go)); }
+.cpp-bar    { background: linear-gradient(90deg, #2d3480, var(--cpp)); }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.site-footer {
+  padding: 1.5rem 4rem;
+  text-align: center;
+  border-top: 1px solid rgba(232,101,10,0.2);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  letter-spacing: 0.06em;
+  background: rgba(4,6,13,0.9);
+}
+.site-footer .accent { color: var(--rust); }
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 2rem;
+    text-align: center;
+    min-height: auto;
+  }
+  .fortress-container { height: 380px; }
+  #fortressCanvas { width: 340px; height: 340px; }
+  .f-label { transform: rotate(var(--deg)) translateY(-170px) rotate(calc(-1 * var(--deg))) translate(-50%,-50%); font-size: 0.6rem; }
+  section { padding: 3rem 2rem; }
+  .site-header { padding: 1rem 1.5rem; }
+  .status-bar { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero-title { font-size: 2.2rem; }
+  .tech-grid { grid-template-columns: 1fr; }
+  .guardian-stats { gap: 1.5rem; }
+}
+
+/* ── Attack Flash ── */
+.attack-flash {
+  animation: flash-red 0.4s ease;
+}
+@keyframes flash-red {
+  0%,100% { box-shadow: none; }
+  50% { box-shadow: 0 0 80px rgba(255,0,80,0.6) inset; }
+}

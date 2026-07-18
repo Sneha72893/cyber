@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Fortress — Memory-Safe Cyber Defense</title>
+  <meta name="description" content="A futuristic digital fortress built with Rust, Python, Go, and C++, guarded by AI sentinels to block cyber threats in real-time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Binary Rain Canvas -->
+  <canvas id="binaryRain"></canvas>
+
+  <!-- Grid Overlay -->
+  <div class="grid-overlay"></div>
+
+  <!-- Scanlines -->
+  <div class="scanlines"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">DIGITAL<span class="accent">FORTRESS</span></span>
+    </div>
+    <nav class="status-bar">
+      <span class="status-item online" id="threat-counter">THREATS BLOCKED: <b id="threat-count">0</b></span>
+      <span class="status-item">UPTIME: <b id="uptime">00:00:00</b></span>
+      <span class="status-item pulse-green">SHIELD: <b>ACTIVE</b></span>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-sub">MEMORY-SAFE · AI-GUARDED · ZERO-TRUST</p>
+      <h1 class="hero-title">
+        THE <span class="rust-glow">RUST</span><br />
+        DIGITAL FORTRESS
+      </h1>
+      <p class="hero-desc">
+        Engineered with <span class="lang rust-c">Rust</span> memory safety,
+        fortified by <span class="lang python-c">Python</span> intelligence,
+        scaled through <span class="lang go-c">Go</span> cloud streams,
+        and anchored on <span class="lang cpp-c">C++</span> foundations.
+        AI guardians patrol 24/7.
+      </p>
+      <div class="cta-group">
+        <button class="btn-primary" id="launch-attack">⚠ Simulate Attack</button>
+        <button class="btn-secondary" id="reinforce-btn">🔧 Reinforce Shield</button>
+      </div>
+    </div>
+
+    <!-- Fortress Visual -->
+    <div class="fortress-container">
+      <canvas id="fortressCanvas"></canvas>
+      <div class="fortress-label-ring">
+        <span class="f-label rust-l" style="--deg:0deg">🦀 Rust Core</span>
+        <span class="f-label python-l" style="--deg:72deg">🐍 Python AI</span>
+        <span class="f-label go-l" style="--deg:144deg">☁️ Go Streams</span>
+        <span class="f-label cpp-l" style="--deg:216deg">⚙️ C++ Base</span>
+        <span class="f-label ai-l" style="--deg:288deg">🤖 AI Guards</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Stack Cards -->
+  <section class="tech-section">
+    <h2 class="section-title">FORTRESS <span class="accent">ARCHITECTURE</span></h2>
+    <div class="tech-grid">
+
+      <div class="tech-card rust-card" id="card-rust">
+        <div class="card-glow"></div>
+        <div class="card-icon">🦀</div>
+        <h3>RUST CORE</h3>
+        <p class="card-tag">Memory Safety Engine</p>
+        <p class="card-desc">Zero-cost abstractions with ownership guarantees. No null pointers, no buffer overflows — ever.</p>
+        <div class="code-snippet" id="rust-snippet">
+          <span class="cm">// Memory-safe wall block</span><br/>
+          <span class="ck">fn</span> <span class="cf">build_wall</span>() <span class="ck">-&gt;</span> <span class="ct">Wall</span> {<br/>
+          &nbsp;&nbsp;<span class="ct">Wall</span>::<span class="cf">new</span>(<span class="cs">"indestructible"</span>)<br/>
+          }
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="sn" id="rust-blocks">0</span><small>Blocks Active</small></div>
+          <div class="stat"><span class="sn">0%</span><small>Mem Leaks</small></div>
+        </div>
+      </div>
+
+      <div class="tech-card python-card" id="card-python">
+        <div class="card-glow"></div>
+        <div class="card-icon">🐍</div>
+        <h3>PYTHON SCRIPTS</h3>
+        <p class="card-tag">AI Intelligence Layer</p>
+        <p class="card-desc">Machine learning models detect and neutralize anomalies before they breach the perimeter.</p>
+        <div class="code-snippet" id="python-snippet">
+          <span class="cm"># Threat neural net</span><br/>
+          <span class="ck">def</span> <span class="cf">detect_threat</span>(packet):<br/>
+          &nbsp;&nbsp;<span class="ck">return</span> model.<span class="cf">predict</span>(packet)<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="cm"># 99.97% accuracy</span>
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="sn" id="python-threats">0</span><small>Detected</small></div>
+          <div class="stat"><span class="sn">99.97%</span><small>Accuracy</small></div>
+        </div>
+      </div>
+
+      <div class="tech-card go-card" id="card-go">
+        <div class="card-glow"></div>
+        <div class="card-icon">☁️</div>
+        <h3>GO CLOUD STREAMS</h3>
+        <p class="card-tag">Concurrent Cloud Layer</p>
+        <p class="card-desc">Goroutines handle millions of concurrent connections, routing clean traffic through encrypted channels.</p>
+        <div class="code-snippet" id="go-snippet">
+          <span class="cm">// Concurrent stream handler</span><br/>
+          <span class="ck">func</span> <span class="cf">StreamGuard</span>(ch <span class="ck">&lt;-</span><span class="ck">chan</span> Packet) {<br/>
+          &nbsp;&nbsp;<span class="ck">for</span> p := <span class="ck">range</span> ch {<br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="ck">go</span> <span class="cf">inspect</span>(p)<br/>
+          &nbsp;&nbsp;}
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="sn" id="go-goroutines">0</span><small>Goroutines</small></div>
+          <div class="stat"><span class="sn">10M+</span><small>Req/sec</small></div>
+        </div>
+      </div>
+
+      <div class="tech-card cpp-card" id="card-cpp">
+        <div class="card-glow"></div>
+        <div class="card-icon">⚙️</div>
+        <h3>C++ FOUNDATION</h3>
+        <p class="card-tag">Raw Power Substrate</p>
+        <p class="card-desc">High-performance cryptographic primitives and low-level network stack powering the fortress core.</p>
+        <div class="code-snippet" id="cpp-snippet">
+          <span class="cm">// Crypto foundation</span><br/>
+          <span class="ck">template</span>&lt;<span class="ck">typename</span> T&gt;<br/>
+          <span class="ck">class</span> <span class="ct">Fortress</span> {<br/>
+          &nbsp;&nbsp;<span class="cf">encrypt</span>(T&amp; data);<br/>
+          };
+        </div>
+        <div class="card-stats">
+          <div class="stat"><span class="sn">0ns</span><small>Latency</small></div>
+          <div class="stat"><span class="sn">AES-256</span><small>Encryption</small></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AI Guardian Section -->
+  <section class="guardian-section">
+    <h2 class="section-title">AI <span class="accent">GUARDIANS</span></h2>
+    <div class="guardian-arena" id="guardianArena">
+      <canvas id="guardianCanvas"></canvas>
+      <div class="arena-overlay">
+        <div class="guardian-stats">
+          <div class="gs-item"><span class="gs-num" id="gs-blocked">0</span><span class="gs-label">Attacks Blocked</span></div>
+          <div class="gs-item"><span class="gs-num" id="gs-active">3</span><span class="gs-label">Guardians Active</span></div>
+          <div class="gs-item"><span class="gs-num" id="gs-uptime">100%</span><span class="gs-label">Shield Integrity</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="threat-log" id="threatLog">
+      <div class="log-title">📡 LIVE THREAT LOG</div>
+      <div class="log-entries" id="logEntries"></div>
+    </div>
+  </section>
+
+  <!-- Shield Integrity -->
+  <section class="integrity-section">
+    <h2 class="section-title">SHIELD <span class="accent">INTEGRITY</span></h2>
+    <div class="integrity-grid">
+      <div class="integrity-bar">
+        <label>🦀 Rust Memory Wall</label>
+        <div class="bar-track"><div class="bar-fill rust-bar" id="bar-rust" style="width:97%"><span>97%</span></div></div>
+      </div>
+      <div class="integrity-bar">
+        <label>🐍 Python AI Shield</label>
+        <div class="bar-track"><div class="bar-fill python-bar" id="bar-python" style="width:91%"><span>91%</span></div></div>
+      </div>
+      <div class="integrity-bar">
+        <label>☁️ Go Cloud Perimeter</label>
+        <div class="bar-track"><div class="bar-fill go-bar" id="bar-go" style="width:88%"><span>88%</span></div></div>
+      </div>
+      <div class="integrity-bar">
+        <label>⚙️ C++ Foundation</label>
+        <div class="bar-track"><div class="bar-fill cpp-bar" id="bar-cpp" style="width:99%"><span>99%</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>🛡️ <span class="accent">DIGITAL FORTRESS</span> — All Systems Nominal &nbsp;|&nbsp; AI Guardians Online &nbsp;|&nbsp; Powered by Rust · Python · Go · C++</p>
+  </footer>
+
+  <script src="fortress.js"></script>
+</body>
+</html>
